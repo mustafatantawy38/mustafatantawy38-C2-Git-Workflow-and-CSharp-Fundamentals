@@ -84,6 +84,8 @@ if (isValid)
         performanceBonus = 2000m;
     }
 
+decimal finalCompensation = basicSalary + finalCommission + performanceBonus;>>>>>>> feature/bonus
+
     Console.WriteLine(" SALES REPORT: ");
     Console.WriteLine($"Employee Name: {employeeName}");
     Console.WriteLine($"Basic Salary: {basicSalary:N2} EGP");
@@ -99,6 +101,8 @@ if (isValid)
     Console.WriteLine($"Deduction: {deduction:N2} EGP");
     Console.WriteLine($"Final Commission: {finalCommission:N2} EGP");
     Console.WriteLine($"Performance Bonus: {performanceBonus:N2} EGP");
+
+Console.WriteLine($"Final Monthly Compensation: {finalCompensation:N2} EGP");>>>>>>> feature/bonus
 }
 else
 {
