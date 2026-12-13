@@ -68,8 +68,7 @@ if (isValid)
     }
 
     decimal originalCommission = netSales * commissionRate;
-    decimal returnRate = (returnedProducts / grossSales) * 100;
-
+    decimal returnRate = grossSales == 0 ? 0m : (returnedProducts / grossSales) * 100;
     decimal deduction = 0m;
 
     if (returnRate > 10)
@@ -78,6 +77,12 @@ if (isValid)
     }
 
     decimal finalCommission = originalCommission - deduction;
+    decimal performanceBonus = 0m;
+
+    if (achievementPercentage >= 150 && returnRate <= 5)
+    {
+        performanceBonus = 2000m;
+    }
 
     Console.WriteLine(" SALES REPORT: ");
     Console.WriteLine($"Employee Name: {employeeName}");
@@ -93,6 +98,7 @@ if (isValid)
     Console.WriteLine($"Original Commission: {originalCommission:N2} EGP");
     Console.WriteLine($"Deduction: {deduction:N2} EGP");
     Console.WriteLine($"Final Commission: {finalCommission:N2} EGP");
+    Console.WriteLine($"Performance Bonus: {performanceBonus:N2} EGP");
 }
 else
 {
